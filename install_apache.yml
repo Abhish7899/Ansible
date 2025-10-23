@@ -1,0 +1,27 @@
+---
+- name: Install Apache on slave1
+  hosts: slave1        # matches the group name in inventory
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        force_apt_get: yes
+
+    - name: Install apache2
+      apt:
+        name: apache2
+        state: present
+
+    - name: Ensure service is started and enabled
+      service:
+        name: apache2
+        state: started
+        enabled: yes
+
+    - name: Create index.html
+      copy:
+        dest: /var/www/html/index.html
+        content: "<h1>Apache on slave1</h1>"
+        owner: www-data
+        group: www-data
