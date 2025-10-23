@@ -1,7 +1,8 @@
 ---
 - name: Install Apache on slave1
-  hosts: slave1        # matches the group name in inventory
+  hosts: slave1
   become: yes
+  remote_user: ubuntu
   tasks:
     - name: Update apt cache
       apt:
